@@ -127,6 +127,13 @@ classification = data["classification"]
 abort "error: classification is incomplete" unless classification.is_a?(Hash) && classification["arxiv"].is_a?(Array) && classification["msc2020"].is_a?(Array)
 sources = data["sources"]
 abort "error: sources must be a nonempty array" unless sources.is_a?(Array) && !sources.empty?
+# Match the documented Palomar vocabulary, even when intake is more permissive.
+valid_source_types = ["paper", "book", "web discussion", "folklore", "original-proof", "other"]
+invalid_types = sources.select { |source| source.key?("type") }
+  .map { |source| source["type"] }
+  .reject { |source_type| valid_source_types.include?(source_type) }
+  .uniq
+abort "error: sources contain invalid types: #{invalid_types.inspect}" unless invalid_types.empty?
 valid_source_relationships = %w[formalizes adapts independently-proves background other]
 invalid_relationships = sources.map { |source| source["relationship"] }
   .reject { |relationship| valid_source_relationships.include?(relationship) }

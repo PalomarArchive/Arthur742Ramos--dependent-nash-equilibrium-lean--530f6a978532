@@ -27,7 +27,7 @@ sources:
   - title: "Equilibrium points in n-person games"
     authors: ["John F. Nash, Jr."]
     id: "https://doi.org/10.1073/pnas.36.1.48"
-    type: "article"
+    type: "paper"
     location: "https://doi.org/10.1073/pnas.36.1.48"
     relationship: "formalizes"
     note: >-
@@ -40,7 +40,7 @@ sources:
       - "David Barros Hulak"
       - "Ruy Jose Guerra Barretto de Queiroz"
     id: "https://isa-afp.org/entries/Nash_Equilibrium.html"
-    type: "website"
+    type: "other"
     location: "https://isa-afp.org/entries/Nash_Equilibrium.html"
     relationship: "background"
     note: >-
@@ -50,7 +50,7 @@ sources:
   - title: "Formalizing Scarf, Brouwer, and Nash in Lean"
     authors: ["Yuwei Lyu", "Kai Li"]
     id: "https://arxiv.org/abs/2607.05987"
-    type: "article"
+    type: "paper"
     location: "https://arxiv.org/abs/2607.05987"
     relationship: "adapts"
     note: >-

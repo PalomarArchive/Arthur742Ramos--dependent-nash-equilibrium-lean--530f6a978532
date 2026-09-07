@@ -1,0 +1,8 @@
+.lake/
+.cache/
+*.olean
+*.ilean
+*.c
+*.c.json
+*.trace
+*.log

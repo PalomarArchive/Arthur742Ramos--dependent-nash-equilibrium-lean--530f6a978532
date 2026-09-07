@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DependentNash.Palomar.exists_mixedNash",
+    "DependentNash.Palomar.mixedNash_support_payoff_eq"
+  ],
+  "definition_names": [
+    "DependentNash.Profile",
+    "DependentNash.MixedProfile",
+    "DependentNash.IsMixedProfile",
+    "DependentNash.opponentWeight",
+    "DependentNash.pureDeviationPayoff",
+    "DependentNash.mixedPayoff",
+    "DependentNash.IsMixedNash"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

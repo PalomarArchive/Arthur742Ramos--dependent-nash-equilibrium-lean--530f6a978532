@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Dependent finite mixed Nash equilibria in Lean"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Ramos
+    given-names: Arthur Freitas
+repository-code: https://github.com/Arthur742Ramos/dependent-nash-equilibrium-lean
+license: BSD-3-Clause
+version: 0.1.0
+date-released: 2026-09-07

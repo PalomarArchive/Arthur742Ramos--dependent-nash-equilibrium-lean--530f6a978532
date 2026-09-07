@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dependent finite mixed Nash equilibria in Lean"
+  description: >-
+    A Lean-native formalization of finite mixed Nash equilibrium for games in
+    which each player has its own finite, nonempty action type. The library
+    defines dependent profiles and finite expected payoffs, proves support
+    equalization and Dirac transport, establishes the closed/compact/convex
+    mixed-profile geometry, and connects the normalized excess map to a
+    checked product-of-simplices Brouwer theorem. It also proves the
+    correspondence between ambient finite games with player-indexed legal
+    action sets and dependent legal-action subtypes. This is a reusable
+    formalization artifact, not a claim of new mathematics or priority.
+  authors:
+    - "Arthur Freitas Ramos"
+  license: "BSD-3-Clause"
+  responsible_maintainers:
+    - "Arthur Freitas Ramos"
+
+classification:
+  arxiv: ["math.LO", "cs.LO"]
+  msc2020: ["91A10"]
+
+sources:
+  - title: "Equilibrium points in n-person games"
+    authors: ["John F. Nash, Jr."]
+    id: "https://doi.org/10.1073/pnas.36.1.48"
+    type: "article"
+    location: "https://doi.org/10.1073/pnas.36.1.48"
+    relationship: "formalizes"
+    note: >-
+      The development formalizes the finite mixed-equilibrium construction in
+      a dependent-action Lean representation.
+    author_endorsement: "not-contacted"
+  - title: "Nash Equilibria for Finite Games in Isabelle/HOL"
+    authors:
+      - "Arthur Freitas Ramos"
+      - "David Barros Hulak"
+      - "Ruy Jose Guerra Barretto de Queiroz"
+    id: "https://isa-afp.org/entries/Nash_Equilibrium.html"
+    type: "website"
+    location: "https://isa-afp.org/entries/Nash_Equilibrium.html"
+    relationship: "background"
+    note: >-
+      Prior AFP formalization that motivated the independent Lean-native
+      dependent-action follow-up; this repository is not a file translation.
+    author_endorsement: "not-contacted"
+  - title: "Formalizing Scarf, Brouwer, and Nash in Lean"
+    authors: ["Yuwei Lyu", "Kai Li"]
+    id: "https://arxiv.org/abs/2607.05987"
+    type: "article"
+    location: "https://arxiv.org/abs/2607.05987"
+    relationship: "adapts"
+    note: >-
+      The included product-simplex fixed-point source is retained with its
+      exact upstream pin and MIT attribution; the dependent mixed-game bridge
+      is repository-specific.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://isa-afp.org/entries/Nash_Equilibrium.html"
+    relationship: "comparative formalization"
+    note: "The AFP entry is the prior Isabelle formalization; this library uses a native dependent-action architecture."
+  - id: "https://arxiv.org/abs/2607.05987"
+    relationship: "upstream fixed-point source"
+    note: "The Gametheory source is included with attribution and an exact commit pin."
+
+status:
+  scope: >-
+    The selected surface proves mixed equilibrium existence for arbitrary
+    finite player and move types when every player action type is nonempty,
+    plus payoff equalization on the support. The empty-player branch is
+    handled directly. Restricted-action correspondence is proved separately
+    through legal-action subtypes; no dummy moves are introduced.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-5 Codex"]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Pinned Lean and Mathlib builds, source-closure checks, and Comparator-ready metadata."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "The final definitions, statements, and proofs are checked by Lean's kernel."
+  spend_usd: "subscription-based"
+  notes: "AI assistance was used for proof engineering. The final definitions, statements, and proofs are checked by Lean."
+
+fidelity:
+  divergences: >-
+    This is an independent Lean-native companion rather than a translation of
+    the AFP source. It generalizes the common-action mixed layer to dependent
+    finite action types and uses an explicit reindexing bridge to a finite
+    product of simplices. The included Scarf/Brouwer source is third-party
+    material and is identified in THIRD_PARTY_NOTICES.md.
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: >-
+    The implementation and Solution are proof-hole-free under the pinned
+    local build. Challenge contains two deliberate Palomar statement holes;
+    those are excluded from the implementation sorry_count. Hosted
+    Comparator verification and Palomar editorial review are separate states
+    and are not inferred from local compilation.
+
+alignment:
+  namespace: "DependentNash.Palomar"
+  statements:
+    - source: "Dependent finite-action mixed equilibrium existence"
+      lean: "DependentNash.Palomar.exists_mixedNash"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Every finite game with a nonempty action type for each player has a mixed Nash equilibrium."
+    - source: "Mixed support equalization"
+      lean: "DependentNash.Palomar.mixedNash_support_payoff_eq"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Every strictly positive-probability action at equilibrium receives the equilibrium payoff."
+    - source: "Restricted-action correspondence"
+      lean: "DependentNash.restricted_dirac_mixed_nash_iff"
+      module: "DependentNash/Restricted.lean"
+      status: "proved"
+      note: "Ambient legal-action games and dependent subtype games have the same pure Dirac payoff comparisons."
+
+acknowledgements: >-
+  Mathlib contributors; Yuwei Lyu and Kai Li for the attributed Scarf/Brouwer
+  fixed-point source; the Archive of Formal Proofs authors of the cited
+  Nash-equilibrium development; and the Palomar Registry project for the
+  statement/solution Comparator workflow.
